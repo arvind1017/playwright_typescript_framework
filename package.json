@@ -6,6 +6,7 @@
     "test_dev": "cross-env ENVIRONMENT=dev npx playwright test",
     "test_dev_cr_hd": "cross-env ENVIRONMENT=dev npx playwright test --project=chromium --headed",
     "test_dev_ff_hd": "cross-env ENVIRONMENT=dev npx playwright test --project=firefox --headed",
+    "test_dev_cr_ui": "cross-env ENVIRONMENT=dev npx playwright test --project=firefox --ui",
     "test_uat": "cross-env ENVIRONMENT=uat npx playwright test",
     "test_prod": "cross-env ENVIRONMENT=prod npx playwright test"
   },

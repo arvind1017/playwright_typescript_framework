@@ -6,6 +6,7 @@ export class LoginPage {
     readonly passwordInput: Locator;
     readonly loginButton: Locator;
     readonly forgotPasswordLink: Locator;
+    readonly loginErrorMessage: Locator;
 
     constructor(page: Page) {
         this.page = page;
@@ -13,6 +14,7 @@ export class LoginPage {
         this.passwordInput = page.getByRole('textbox', { name: 'Password' });
         this.loginButton = page.getByRole('button', { name: 'Login' });
         this.forgotPasswordLink = page.getByText('Forgot your password?');
+        this.loginErrorMessage = page.locator('.oxd-alert-content-text');
     }
 
     async enterUsername(username: string) {
@@ -42,12 +44,15 @@ export class LoginPage {
         await this.clickLogin();
     }
 
-
     /**
      * Navigate to OrangeHRM demo site
      */
     async gotoOrangeHrm(){
         await this.page.goto(`${process.env.BASE_URL}/web/index.php/auth/login`);
+    }
+
+    async getErrorMessageText(): Promise<string> {
+        return await this.loginErrorMessage.textContent() || '';
     }
 
 }
