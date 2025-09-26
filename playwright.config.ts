@@ -18,8 +18,13 @@ dotenv.config({ path:process.env.ENVIRONMENT?  `./env-files/.env.${process.env.E
 export default defineConfig({
   testDir: './tests',
 
-  /* set global timeout for each test */
+  /* set global timeout for each test in seconds */
   timeout: 60 * 1000,
+
+  /* set assertion timeout in seconds*/
+  expect: {
+    timeout: 10 * 1000,
+  }, 
 
   /* Run tests in files in parallel */
   fullyParallel: false,

@@ -1,7 +1,9 @@
 import {test} from "../fixtures/hooks-fixture";
 import { expect } from "@playwright/test";  
 import logindata from "../data/login_data.json";
-import { log } from "console";
+
+
+test.describe("Login Tests",{tag: ['@login'] }, () => {
 
     // test.beforeEach('Before hook', async ({ page, loginPage }) => {
     //     await loginPage.gotoOrangeHrm();
@@ -9,7 +11,13 @@ import { log } from "console";
 
     // the fixtures gotoUrl and logout will be executed before and after the test respectively 
     // which is defined instead of the beforeEach and afterEach hooks
-    test("Login with valid username and password", async ({ page, gotoUrl}) => { 
+    test("Login with valid username and password",{
+        tag: ['@smoke'],
+        annotation: {
+            type: 'ISSUE-123',
+            description: 'Login with valid username and password',
+        }
+    }, async ({ page, gotoUrl}) => { 
         //await loginPage.gotoOrangeHrm();
         console.log(await page.title());
     });
@@ -24,25 +32,34 @@ import { log } from "console";
         cookies: [], origins: []
     } });
 
-    test('Invalid username and valid password', async({gotoUrl, loginPage, commonUtils}) =>{
+    test('Invalid username and valid password',{
+        tag: ['@smoke', '@loginNegative', '@regression'],
+        annotation: [{ type: 'Test_Case_ID', description: 'Test case id place holder'},
+            {type: "Any comment about the test", description: "Any comment about the test"},]
+        }, async({gotoUrl, loginPage, commonUtils}) =>{
         await loginPage.login(logindata.wrong_username, commonUtils.decryptData(process.env.PASSWORD!));
         expect(await loginPage.loginErrorMessage).toBeVisible();
         expect(await loginPage.getErrorMessageText()).toBe(logindata.invalid_error_message);
     }); 
 
-    test('Invalid password', async({gotoUrl, loginPage, commonUtils}) =>{
+    test('Invalid password', {
+        tag: ['@loginNegative', '@regression'],
+        annotation: {
+            type: 'ISSUE-123',
+            description: 'Login with valid username and password',
+        }
+        }, async({gotoUrl, loginPage, commonUtils}) =>{
         await loginPage.login(commonUtils.decryptData(process.env.USER_NAME!), logindata.wrong_password);
         expect(await loginPage.loginErrorMessage).toBeVisible();
         expect(await loginPage.getErrorMessageText()).toBe(logindata.invalid_error_message);
     });
 
-    test('Invalid username and password', async({gotoUrl, loginPage}) =>{
+    test('Invalid username and password', {
+        tag: ['@loginNegative', '@regression']
+        }, async({gotoUrl, loginPage}) =>{
         await loginPage.login(logindata.wrong_username, logindata.wrong_password);
         expect(await loginPage.loginErrorMessage).toBeVisible();
         expect(await loginPage.getErrorMessageText()).toBe(logindata.invalid_error_message);
     })
 
-
-
-
-
+});
