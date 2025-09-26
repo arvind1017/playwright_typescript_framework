@@ -1,0 +1,25 @@
+{
+  "name": "playwright_ts_framework",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test_dev": "cross-env ENVIRONMENT=dev npx playwright test",
+    "test_dev_cr_hd": "cross-env ENVIRONMENT=dev npx playwright test --project=chromium --headed",
+    "test_dev_ff_hd": "cross-env ENVIRONMENT=dev npx playwright test --project=firefox --headed",
+    "test_uat": "cross-env ENVIRONMENT=uat npx playwright test",
+    "test_prod": "cross-env ENVIRONMENT=prod npx playwright test"
+  },
+  "keywords": [],
+  "author": "Arvind Balakrishna",
+  "license": "ISC",
+  "description": "Framework for Playwright with TypeScript",
+  "devDependencies": {
+    "@playwright/test": "^1.55.1",
+    "@types/node": "^24.5.2"
+  },
+  "dependencies": {
+    "cross-env": "^10.0.0",
+    "crypto-js": "^4.2.0",
+    "dotenv": "^17.2.2"
+  }
+}
