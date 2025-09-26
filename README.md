@@ -1,0 +1,2 @@
+# playwrght_typescript_framework
+Playwright framework with typescript
