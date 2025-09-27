@@ -9,7 +9,8 @@
     "test_dev_ff_hd": "cross-env ENVIRONMENT=dev npx playwright test --project=firefox --headed",
     "test_dev_ui": "cross-env ENVIRONMENT=dev npx playwright test --ui",
     "test_uat": "cross-env ENVIRONMENT=uat npx playwright test",
-    "test_prod": "cross-env ENVIRONMENT=prod npx playwright test"
+    "test_prod": "cross-env ENVIRONMENT=prod npx playwright test",
+    "allure-report": "allure generate allure-results --clean -o allure-report && allure open allure-report"
   },
   "keywords": [],
   "author": "Arvind Balakrishna",
@@ -17,7 +18,8 @@
   "description": "Framework for Playwright with TypeScript",
   "devDependencies": {
     "@playwright/test": "^1.55.1",
-    "@types/node": "^24.5.2"
+    "@types/node": "^24.5.2",
+    "allure-playwright": "^3.4.1"
   },
   "dependencies": {
     "cross-env": "^10.0.0",
