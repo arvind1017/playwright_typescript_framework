@@ -1,4 +1,4 @@
-import { test} from "../fixtures/hooks-fixture";
+import { test} from "../../fixtures/hooks-fixture";
 import { expect } from "@playwright/test";
 
 test.describe("Visual Tests",{tag: ['@visual'] }, () => {

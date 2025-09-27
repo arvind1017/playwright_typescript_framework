@@ -1,6 +1,6 @@
-import {test} from "../fixtures/hooks-fixture";
+import {test} from "../../fixtures/hooks-fixture";
 import { expect } from "@playwright/test";  
-import logindata from "../data/login_data.json";
+import logindata from "../../data/login_data.json";
 
 
 test.describe("Login Tests",{tag: ['@login'] }, () => {
