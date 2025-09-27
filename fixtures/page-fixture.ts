@@ -3,12 +3,14 @@ import { LoginPage } from "../pages/LoginPage";
 import AdminPage from "../pages/AdminPage";
 import DashboardPage from "../pages/DashboardPage";
 import HomePage from "../pages/HomePage";
+import  LeftNavigationPage from "../pages/LeftNavigationPage";
 
 export type PageFixtureType = { 
     loginPage: LoginPage;
     adminPage: AdminPage;
     dashboardPage: DashboardPage;
     homePage: HomePage;
+    leftNavigationPage: LeftNavigationPage;
 };
 
 export const test = baseTest.extend<PageFixtureType>({
@@ -23,5 +25,8 @@ export const test = baseTest.extend<PageFixtureType>({
     },
     homePage: async ({ page }, use) => {
         await use(new HomePage(page));
+    },
+    leftNavigationPage: async ({ page }, use) => {
+        await use(new LeftNavigationPage(page));
     },
 });
