@@ -1,0 +1,6 @@
+{
+    "restful-booker" : {
+        "booking": "/booking",
+        "auth": "/auth"
+    }
+}

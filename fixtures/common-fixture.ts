@@ -3,11 +3,13 @@ import {test as baseTest} from '../fixtures/page-fixture';
 import { logger } from '../utils/LoggerUtils';
 import { interceptRest as interceptRestImpl } from "../utils/RestMockUtil";
 import type{Operations, RequestsMap} from "../utils/RestMockUtil";
+import CommonApiUtils from "../utils/CommonApiUtils";
 
 export type CommonFixturesType = {
     commonUtils: CommonUtils;
     logger: typeof logger;
     interceptRest: (operations: Operations) => Promise<RequestsMap>;
+    commonApiUtils: CommonApiUtils;
 }
 
 export const test = baseTest.extend<CommonFixturesType>({
@@ -43,4 +45,7 @@ export const test = baseTest.extend<CommonFixturesType>({
     interceptRest: async ({ page }, use) => {
         await use((operations: Operations) => interceptRestImpl(page, operations));
     },
+    commonApiUtils: async ({ request }, use) => {
+        await use(new CommonApiUtils(request));
+    }
 });

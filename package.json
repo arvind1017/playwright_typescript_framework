@@ -10,7 +10,12 @@
     "test_dev_ui": "cross-env ENVIRONMENT=dev npx playwright test --ui",
     "test_uat": "cross-env ENVIRONMENT=uat npx playwright test",
     "test_prod": "cross-env ENVIRONMENT=prod npx playwright test",
-    "allure-report": "allure generate allure-results --clean -o allure-report && allure open allure-report"
+    "generate-allure": "allure generate allure-results --clean -o allure-report && allure open allure-report",
+
+    "section": "API Tests",
+    "test_api_dev": "cross-env ENVIRONMENT=dev npx playwright test --project=apiTest",
+    "test_api_uat": "cross-env ENVIRONMENT=uat npx playwright test --project=apiTest",
+    "test_api_prod": "cross-env ENVIRONMENT=prod npx playwright test --project=apiTest"
   },
   "keywords": [],
   "author": "Arvind Balakrishna",

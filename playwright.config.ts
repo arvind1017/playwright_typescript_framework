@@ -9,7 +9,9 @@ import dotenv from 'dotenv';
 // import path from 'path';
 // dotenv.config({ path: path.resolve(__dirname, '.env') });
 
-dotenv.config({ path:process.env.ENVIRONMENT?  `./env-files/.env.${process.env.ENVIRONMENT}`: './env-files/.env.dev' });
+dotenv.config({ 
+  path:process.env.ENVIRONMENT?  `./env-files/.env.${process.env.ENVIRONMENT}`: './env-files/.env.dev' 
+});
 
 /**
  * See https://playwright.dev/docs/test-configuration.
@@ -42,7 +44,7 @@ export default defineConfig({
     /* Base URL to use in actions like `await page.goto('/')`. */
     // baseURL: 'http://localhost:3000',
     // baseURL: process.env.BASE_URL,
-    baseURL: 'https://restful-booker.herokuapp.com/',
+    baseURL: process.env.API_BASE_URL,
     extraHTTPHeaders: {
       Accept: 'application/json',
     },
