@@ -13,10 +13,15 @@ jobs:
 
     # Define environment variables here
     env:
-      ENVIRONMENT: uat
+      ENVIRONMENT: uat 
       SECRET_KEY: ${{ secrets.SECRET_KEY }}
-
+    
     steps:
+    - name: Debug ENV vars (do NOT log secrets)
+      run: |
+        echo "ENVIRONMENT is $ENVIRONMENT"
+        echo "SECRET_KEY is set: [${SECRET_KEY:+yes}]"
+    
     - uses: actions/checkout@v4
 
     - uses: actions/setup-node@v4
