@@ -15,7 +15,7 @@ jobs:
     # Define environment variables here
     env:
       ENVIRONMENT: dev 
-      SECRET_KEY: ${{ secrets.env.SECRET_KEY }}
+      SECRET_KEY: ${{ secrets.SECRET_KEY }}
     
     steps:
     - name: Debug ENV vars (do NOT log secrets)
